@@ -512,14 +512,14 @@ class CodeQuestLabVC: UIViewController {
         
         if codeQuestProgress.codeQuestUserTotalCodePoints < codeQuestFeedCost {
             let codeQuestAlert = UIAlertController(title: "💰", message: "Недостаточно монет! Нужно \(codeQuestFeedCost) CP", preferredStyle: .alert)
-            codeQuestAlert.addAction(UIAlertAction(title: "OK", style: .default))
+            codeQuestAlert.addAction(UIAlertAction(title: "ОК", style: .default))
             present(codeQuestAlert, animated: true)
             return
         }
         
         if codeQuestCurrentFood >= codeQuestMaxFood {
             let codeQuestAlert = UIAlertController(title: "🍕", message: "Программист уже сыт!", preferredStyle: .alert)
-            codeQuestAlert.addAction(UIAlertAction(title: "OK", style: .default))
+            codeQuestAlert.addAction(UIAlertAction(title: "ОК", style: .default))
             present(codeQuestAlert, animated: true)
             return
         }

@@ -10,11 +10,11 @@ class CodeQuestOnboardingVC: UIViewController {
     private var codeQuestCurrentPage = 0
     
     private let codeQuestPages: [(emoji: String, title: String, description: String)] = [
-        ("👨‍💻", "Welcome to CodeQuest", "Your journey into the world of programming begins here. Learn, practice, and master coding skills through interactive challenges and missions."),
-        ("🎯", "Complete Missions", "Solve coding challenges, complete missions, and unlock new concepts. Each mission brings you closer to becoming a skilled programmer."),
-        ("📚", "Learn Concepts", "Explore programming concepts, facts, and best practices. Build your knowledge base step by step with our comprehensive learning materials."),
-        ("🎮", "Play Mini-Games", "Have fun while learning! Play physics-based mini-games that teach programming logic, problem-solving, and algorithmic thinking."),
-        ("🏆", "Earn Achievements", "Track your progress with achievements and level up your programmer character. Collect XP, coins, and unlock new features!")
+        ("👨‍💻", "Добро пожаловать в CodeQuest", "Ваше путешествие в мир программирования начинается здесь. Учитесь, практикуйтесь и осваивайте навыки кодинга через интерактивные задания и миссии."),
+        ("🎯", "Выполняйте миссии", "Решайте задачи по программированию, проходите миссии и открывайте новые концепции. Каждая миссия приближает вас к уровню опытного программиста."),
+        ("📚", "Изучайте концепции", "Исследуйте концепции программирования, факты и лучшие практики. Пошагово формируйте базу знаний с нашими материалами."),
+        ("🎮", "Играйте в мини-игры", "Учитесь с удовольствием! Мини-игры на физике учат логике программирования, решению задач и алгоритмическому мышлению."),
+        ("🏆", "Получайте достижения", "Отслеживайте прогресс с помощью достижений и прокачивайте персонажа-программиста. Собирайте XP, монеты и открывайте новые возможности!")
     ]
     
     override func viewDidLoad() {
@@ -60,7 +60,7 @@ class CodeQuestOnboardingVC: UIViewController {
         view.addSubview(codeQuestPageControl)
         
         codeQuestNextButton.backgroundColor = UIColor.white
-        codeQuestNextButton.setTitle("Next", for: .normal)
+        codeQuestNextButton.setTitle("Далее", for: .normal)
         codeQuestNextButton.setTitleColor(UIColor(red: 0.08, green: 0.25, blue: 0.35, alpha: 1.0), for: .normal)
         codeQuestNextButton.titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .bold)
         codeQuestNextButton.layer.cornerRadius = 25
@@ -202,9 +202,9 @@ class CodeQuestOnboardingVC: UIViewController {
     
     private func codeQuestUpdateButton() {
         if codeQuestCurrentPage == codeQuestPages.count - 1 {
-            codeQuestNextButton.setTitle("Get Started", for: .normal)
+            codeQuestNextButton.setTitle("Начать", for: .normal)
         } else {
-            codeQuestNextButton.setTitle("Next", for: .normal)
+            codeQuestNextButton.setTitle("Далее", for: .normal)
         }
     }
     

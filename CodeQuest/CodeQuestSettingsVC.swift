@@ -245,7 +245,7 @@ class CodeQuestSettingsVC: UIViewController {
         codeQuestContentView.addSubview(codeQuestSectionCard)
         
         let codeQuestTitleLabel = UILabel()
-        codeQuestTitleLabel.text = "🔍 UserDefaults (5 случайных)"
+        codeQuestTitleLabel.text = "🔍 Локальное хранилище (5 случайных)"
         codeQuestTitleLabel.font = UIFont.systemFont(ofSize: 20, weight: .bold)
         codeQuestTitleLabel.textColor = CodeQuestDesignSystem.codeQuestShared.codeQuestTextPrimary
         codeQuestTitleLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -283,7 +283,7 @@ class CodeQuestSettingsVC: UIViewController {
                 codeQuestFormatter.timeStyle = .short
                 codeQuestValueString = codeQuestFormatter.string(from: codeQuestDate)
             } else {
-                codeQuestValueString = "N/A"
+                codeQuestValueString = "Н/Д"
             }
             
             let codeQuestKeyView = codeQuestCreateStatRow(emoji: "📌", title: codeQuestKey.1, value: codeQuestValueString)
@@ -452,7 +452,7 @@ class CodeQuestSettingsVC: UIViewController {
                 message: "Все данные были успешно удалены.",
                 preferredStyle: .alert
             )
-            codeQuestSuccessAlert.addAction(UIAlertAction(title: "OK", style: .default))
+            codeQuestSuccessAlert.addAction(UIAlertAction(title: "ОК", style: .default))
             self.present(codeQuestSuccessAlert, animated: true)
         })
         

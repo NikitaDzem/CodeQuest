@@ -56,7 +56,7 @@ class CodeQuestLaunchScreenVC: UIViewController {
         codeQuestLogoLabel.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(codeQuestLogoLabel)
         
-        codeQuestLoadingLabel.text = "Loading"
+        codeQuestLoadingLabel.text = "Загрузка"
         codeQuestLoadingLabel.font = UIFont.systemFont(ofSize: 18, weight: .medium)
         codeQuestLoadingLabel.textColor = UIColor.white.withAlphaComponent(0.8)
         codeQuestLoadingLabel.textAlignment = .center
@@ -132,7 +132,7 @@ class CodeQuestLaunchScreenVC: UIViewController {
             }
             codeQuestDots = (codeQuestDots + 1) % 4
             let codeQuestDotsString = String(repeating: ".", count: codeQuestDots)
-            self.codeQuestLoadingLabel.text = "Loading\(codeQuestDotsString)"
+            self.codeQuestLoadingLabel.text = "Загрузка\(codeQuestDotsString)"
             
             UIView.animate(withDuration: 0.3, animations: {
                 self.codeQuestLoadingLabel.alpha = 0.6

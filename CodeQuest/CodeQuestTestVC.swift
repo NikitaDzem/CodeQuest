@@ -427,7 +427,7 @@ class CodeQuestTestVC: UIViewController {
         }
         
         let codeQuestAlert = UIAlertController(title: codeQuestIsCorrect ? "Верно!" : "Неверно", message: codeQuestMessage, preferredStyle: .alert)
-        codeQuestAlert.addAction(UIAlertAction(title: "OK", style: .default) { [weak self] _ in
+        codeQuestAlert.addAction(UIAlertAction(title: "ОК", style: .default) { [weak self] _ in
             self?.codeQuestNextButton.isHidden = false
             self?.codeQuestSubmitButton.isHidden = true
         })
