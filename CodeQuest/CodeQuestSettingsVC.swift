@@ -331,16 +331,13 @@ class CodeQuestSettingsVC: UIViewController {
         codeQuestTitleLabel.translatesAutoresizingMaskIntoConstraints = false
         codeQuestSectionCard.addSubview(codeQuestTitleLabel)
         
-        let codeQuestPrivacyButton = codeQuestCreateActionButton(title: "🔒 Политика конфиденциальности", color: CodeQuestDesignSystem.codeQuestShared.codeQuestTextPrimary)
-        codeQuestPrivacyButton.addTarget(self, action: #selector(codeQuestShowPrivacyPolicy), for: .touchUpInside)
-        
-        let codeQuestTermsButton = codeQuestCreateActionButton(title: "📄 Условия использования", color: CodeQuestDesignSystem.codeQuestShared.codeQuestTextPrimary)
-        codeQuestTermsButton.addTarget(self, action: #selector(codeQuestShowTermsOfService), for: .touchUpInside)
+        let codeQuestCollegeButton = codeQuestCreateActionButton(title: "🌐 Сайт колледжа", color: CodeQuestDesignSystem.codeQuestShared.codeQuestTextPrimary)
+        codeQuestCollegeButton.addTarget(self, action: #selector(codeQuestOpenCollegeWebsite), for: .touchUpInside)
         
         let codeQuestResetButton = codeQuestCreateActionButton(title: "🗑️ Сбросить все данные", color: .systemRed)
         codeQuestResetButton.addTarget(self, action: #selector(codeQuestShowResetConfirmation), for: .touchUpInside)
         
-        [codeQuestPrivacyButton, codeQuestTermsButton, codeQuestResetButton].forEach {
+        [codeQuestCollegeButton, codeQuestResetButton].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
             codeQuestSectionCard.addSubview($0)
         }
@@ -354,17 +351,12 @@ class CodeQuestSettingsVC: UIViewController {
             codeQuestTitleLabel.leadingAnchor.constraint(equalTo: codeQuestSectionCard.leadingAnchor, constant: 20),
             codeQuestTitleLabel.trailingAnchor.constraint(equalTo: codeQuestSectionCard.trailingAnchor, constant: -20),
             
-            codeQuestPrivacyButton.topAnchor.constraint(equalTo: codeQuestTitleLabel.bottomAnchor, constant: 16),
-            codeQuestPrivacyButton.leadingAnchor.constraint(equalTo: codeQuestSectionCard.leadingAnchor, constant: 20),
-            codeQuestPrivacyButton.trailingAnchor.constraint(equalTo: codeQuestSectionCard.trailingAnchor, constant: -20),
-            codeQuestPrivacyButton.heightAnchor.constraint(equalToConstant: 50),
+            codeQuestCollegeButton.topAnchor.constraint(equalTo: codeQuestTitleLabel.bottomAnchor, constant: 16),
+            codeQuestCollegeButton.leadingAnchor.constraint(equalTo: codeQuestSectionCard.leadingAnchor, constant: 20),
+            codeQuestCollegeButton.trailingAnchor.constraint(equalTo: codeQuestSectionCard.trailingAnchor, constant: -20),
+            codeQuestCollegeButton.heightAnchor.constraint(equalToConstant: 50),
             
-            codeQuestTermsButton.topAnchor.constraint(equalTo: codeQuestPrivacyButton.bottomAnchor, constant: 12),
-            codeQuestTermsButton.leadingAnchor.constraint(equalTo: codeQuestSectionCard.leadingAnchor, constant: 20),
-            codeQuestTermsButton.trailingAnchor.constraint(equalTo: codeQuestSectionCard.trailingAnchor, constant: -20),
-            codeQuestTermsButton.heightAnchor.constraint(equalToConstant: 50),
-            
-            codeQuestResetButton.topAnchor.constraint(equalTo: codeQuestTermsButton.bottomAnchor, constant: 12),
+            codeQuestResetButton.topAnchor.constraint(equalTo: codeQuestCollegeButton.bottomAnchor, constant: 12),
             codeQuestResetButton.leadingAnchor.constraint(equalTo: codeQuestSectionCard.leadingAnchor, constant: 20),
             codeQuestResetButton.trailingAnchor.constraint(equalTo: codeQuestSectionCard.trailingAnchor, constant: -20),
             codeQuestResetButton.heightAnchor.constraint(equalToConstant: 50),
@@ -421,15 +413,8 @@ class CodeQuestSettingsVC: UIViewController {
         codeQuestViewModel.codeQuestSaveBotMode(codeQuestMode)
     }
     
-    @objc private func codeQuestShowPrivacyPolicy() {
-        if let codeQuestURL = URL(string: "https://example.com/privacy") {
-            let codeQuestSafariVC = SFSafariViewController(url: codeQuestURL)
-            present(codeQuestSafariVC, animated: true)
-        }
-    }
-    
-    @objc private func codeQuestShowTermsOfService() {
-        if let codeQuestURL = URL(string: "https://example.com/terms") {
+    @objc private func codeQuestOpenCollegeWebsite() {
+        if let codeQuestURL = URL(string: "https://bgklp.by") {
             let codeQuestSafariVC = SFSafariViewController(url: codeQuestURL)
             present(codeQuestSafariVC, animated: true)
         }
